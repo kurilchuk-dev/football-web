@@ -70,14 +70,19 @@ export function structuredData(siteUrl: string | undefined): Plugin {
         address: { '@type': 'PostalAddress', addressLocality: 'Черкаси', addressCountry: 'UA' },
         sameAs: ['https://www.instagram.com/ufam_cherkasy/'],
       };
-      return [
-        {
-          tag: 'script',
-          attrs: { type: 'application/ld+json' },
-          children: JSON.stringify(data),
-          injectTo: 'head' as const,
-        },
-      ];
+      // Tells search engines the name to show above the address in the results.
+      const website = {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Черкаси ФАМ',
+        url: `${trimSlash(siteUrl)}/`,
+      };
+      return [website, data].map((item) => ({
+        tag: 'script',
+        attrs: { type: 'application/ld+json' },
+        children: JSON.stringify(item),
+        injectTo: 'head' as const,
+      }));
     },
   };
 }

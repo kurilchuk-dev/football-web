@@ -16,7 +16,7 @@ export function StandingsBanner({ summary }: StandingsBannerProps) {
   return (
     <header className={styles.banner}>
       <div>
-        <p className={styles.eyebrow}>{LEAGUE_NAME}</p>
+        <p className={styles.eyebrow}>{LEAGUE_NAME} з футзалу</p>
         <h1 className={styles.title}>Турнірна таблиця</h1>
       </div>
       <dl className={styles.stats}>

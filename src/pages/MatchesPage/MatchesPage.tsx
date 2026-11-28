@@ -22,7 +22,7 @@ export function MatchesPage() {
   const selectTab = (id: TabId) =>
     setSearchParams(id === 'results' ? {} : { tab: id }, { replace: true });
 
-  const heading = <h1 className={styles.title}>Матчі: футзал Черкаського району</h1>;
+  const heading = <h1 className={styles.title}>Матчі чемпіонату Черкаського району з футзалу</h1>;
   const message = (value: string) => (
     <>
       {heading}
