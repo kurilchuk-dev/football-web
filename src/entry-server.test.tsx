@@ -84,6 +84,23 @@ describe('prerender', () => {
     expect(html.match(/<\/script>/g)).toHaveLength(2);
   });
 
+  it('preloads the fonts of one page only when given', () => {
+    const template =
+      '<head><title>x</title><meta name="description" content="x" />' +
+      '<meta property="og:title" content="x" /><meta property="og:description" content="x" />' +
+      '</head><body><div id="root"></div></body>';
+    const parts = {
+      meta: { title: 't', description: 'd', path: '/' },
+      siteUrl: 'https://example.com',
+      body: '',
+      state: {},
+    };
+    expect(buildPage(template, { ...parts, fonts: ['/assets/f.woff2'] })).toContain(
+      '<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/f.woff2">',
+    );
+    expect(buildPage(template, parts)).not.toContain('as="font"');
+  });
+
   it('lists the pages in the sitemap', () => {
     expect(sitemap('https://example.com', ['/', '/team'])).toContain(
       '<loc>https://example.com/</loc></url>\n  <url><loc>https://example.com/team</loc>',

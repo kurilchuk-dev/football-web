@@ -30,7 +30,7 @@ export function MatchesPage() {
     </>
   );
   if (results.isLoading || upcoming.isLoading) return message('Завантаження...');
-  if (results.isError || upcoming.isError || !results.data || !upcoming.data) {
+  if (!results.data || !upcoming.data) {
     return message('Не вдалося завантажити матчі.');
   }
 
