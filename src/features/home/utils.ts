@@ -64,9 +64,13 @@ export function getOurRow(rows: StandingRow[]): StandingRow | undefined {
   return rows.find((row) => row.team.is_our_team);
 }
 
-/** Top of the table; if our team is lower, its row is added at the end. */
-export function getMiniStandings(rows: StandingRow[], limit = 5): StandingRow[] {
-  const top = rows.slice(0, limit);
-  const ours = getOurRow(rows);
-  return ours && !top.includes(ours) ? [...top, ours] : top;
+export type RaceMetric = 'points' | 'goals_for';
+
+/**
+ * The leaders of the home page race. By points it is the top of the table as the API orders it;
+ * by goals every team competes, and equal scorers keep their table order.
+ */
+export function getRaceRows(rows: StandingRow[], metric: RaceMetric, limit = 8): StandingRow[] {
+  const ordered = metric === 'points' ? rows : [...rows].sort((a, b) => b.goals_for - a.goals_for);
+  return ordered.slice(0, limit);
 }

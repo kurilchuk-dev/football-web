@@ -1,8 +1,8 @@
 import text from '@/components/PageText/PageText.module.css';
 import { Reveal } from '@/components/Reveal/Reveal';
 import { FormCard } from '@/features/home/components/FormCard/FormCard';
-import { MiniStandings } from '@/features/home/components/MiniStandings/MiniStandings';
 import { NextMatchCard } from '@/features/home/components/NextMatchCard/NextMatchCard';
+import { PointsRace } from '@/features/home/components/PointsRace/PointsRace';
 import { RecentResults } from '@/features/home/components/RecentResults/RecentResults';
 import { SeasonCard } from '@/features/home/components/SeasonCard/SeasonCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -11,7 +11,7 @@ import styles from './HomePage.module.css';
 
 /**
  * Home: next match + season status + form on top, then our recent results,
- * and the top of the table. Every block loads and renders on its own.
+ * and the race of the leaders. Every block loads and renders on its own.
  */
 export function HomePage() {
   usePageMeta(STATIC_META.home);
@@ -31,7 +31,7 @@ export function HomePage() {
       </div>
 
       <RecentResults />
-      <MiniStandings />
+      <PointsRace />
     </div>
   );
 }

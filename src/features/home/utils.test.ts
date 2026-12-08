@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { Match, StandingRow, Team } from '@/api/types';
 import {
   getCountdown,
-  getMiniStandings,
   getNextMatch,
   getOpponent,
   getOurResult,
+  getRaceRows,
   getRecentResults,
 } from './utils';
 
@@ -128,22 +128,24 @@ describe('getCountdown', () => {
   });
 });
 
-describe('getMiniStandings', () => {
-  const rows = (ourPosition: number) =>
-    Array.from({ length: 10 }, (_, i) => ({
-      position: i + 1,
-      team: { id: i + 1, name: `Team ${i + 1}`, is_our_team: i + 1 === ourPosition, logo: null },
-    })) as StandingRow[];
+describe('getRaceRows', () => {
+  const rows = [3, 9, 5, 9, 1, 2, 7, 4, 0, 8].map((goals, i) => ({
+    position: i + 1,
+    goals_for: goals,
+  })) as StandingRow[];
 
-  it('returns the top five when we are among them', () => {
-    expect(getMiniStandings(rows(3)).map((r) => r.position)).toEqual([1, 2, 3, 4, 5]);
+  it('takes the top eight of the table by points', () => {
+    expect(getRaceRows(rows, 'points').map((r) => r.position)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
-  it('appends our row when we are lower', () => {
-    expect(getMiniStandings(rows(8)).map((r) => r.position)).toEqual([1, 2, 3, 4, 5, 8]);
+  it('ranks every team by goals, keeping the table order for equal ones', () => {
+    expect(getRaceRows(rows, 'goals_for').map((r) => r.position)).toEqual([
+      2, 4, 10, 7, 3, 8, 1, 6,
+    ]);
   });
 
-  it('works without our team in the table', () => {
-    expect(getMiniStandings(rows(0))).toHaveLength(5);
+  it('does not reorder the original rows', () => {
+    getRaceRows(rows, 'goals_for');
+    expect(rows[0].position).toBe(1);
   });
 });

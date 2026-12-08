@@ -1,0 +1,179 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  clip-path: var(--cut-shape);
+}
+
+.skeleton {
+  min-height: 640px;
+  border-radius: var(--radius);
+  clip-path: var(--cut-shape);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 18px 12px 20px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.title span {
+  display: block;
+}
+
+.switch {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.tab {
+  min-width: 62px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.tab[aria-pressed='true'] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 18px 16px;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 50px;
+}
+
+.place {
+  flex: none;
+  width: 20px;
+  color: var(--accent);
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+}
+
+/* Many crests are dark, so they sit on a white circle. */
+.crest {
+  --logo-size: 26px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.team {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.track {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.bar {
+  display: block;
+  min-width: 8px;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.goals .bar {
+  background: var(--text);
+}
+
+.value {
+  flex: none;
+  min-width: 28px;
+  font-family: var(--font-condensed);
+  font-size: 28px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.all {
+  display: block;
+  margin: 0 20px;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.all span {
+  color: var(--accent);
+}
+.all:hover {
+  color: var(--text);
+}
+/* The cut corners would hide an outline drawn outside the card. */
+.all:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Wide screens: places 1–4 on the left, 5–8 on the right. */
+@media (min-width: 900px) {
+  .list {
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    column-gap: 40px;
+  }
+
+  .skeleton {
+    min-height: 420px;
+  }
+}
