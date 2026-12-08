@@ -10,10 +10,11 @@ interface StandingsRowProps {
   row: StandingRow;
   /** Simulation only: places and points gained against the real table. */
   change?: RowChange;
+  highlightOurs: boolean;
 }
 
-export function StandingsRow({ row, change }: StandingsRowProps) {
-  const ours = row.team.is_our_team;
+export function StandingsRow({ row, change, highlightOurs }: StandingsRowProps) {
+  const ours = highlightOurs && row.team.is_our_team;
 
   return (
     <tr className={ours ? styles.ours : undefined}>
