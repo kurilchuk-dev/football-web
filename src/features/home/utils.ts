@@ -60,10 +60,6 @@ export function getCountdown(targetIso: string, nowMs: number): Countdown {
   };
 }
 
-export function getOurRow(rows: StandingRow[]): StandingRow | undefined {
-  return rows.find((row) => row.team.is_our_team);
-}
-
 export type RaceMetric = 'points' | 'goals_for';
 
 /**
