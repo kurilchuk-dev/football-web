@@ -1,0 +1,108 @@
+.ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 16px 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  clip-path: var(--cut-shape);
+}
+
+/* An invisible link over the whole ticket. */
+.cover {
+  position: absolute;
+  inset: 0;
+}
+/* The cut corners would hide an outline drawn outside the ticket. */
+.cover:focus-visible {
+  outline-offset: -4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  padding-left: 6px;
+}
+
+.when {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.stamp {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-condensed);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.W {
+  background: #3ddc84;
+  color: #0b0f0d;
+}
+.D {
+  background: #9aa59e;
+  color: #0b0f0d;
+}
+.L {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Many crests are dark, so they sit on a white circle. */
+.crest {
+  --logo-size: 28px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.score {
+  font-family: var(--font-condensed);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.loser .name,
+.loser .score {
+  color: var(--muted);
+}
+.loser .name {
+  font-weight: 600;
+}

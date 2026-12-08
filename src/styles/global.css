@@ -13,6 +13,7 @@
   /* Self-hosted variable fonts (imported in main.tsx), so no third-party request blocks rendering. */
   --font-body: 'Manrope Variable', system-ui, sans-serif;
   --font-display: 'Unbounded Variable', sans-serif;
+  --font-condensed: 'Sofia Sans Extra Condensed', 'Manrope Variable', sans-serif;
   --radius: 24px;
 }
 
