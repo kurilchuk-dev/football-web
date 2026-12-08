@@ -1,13 +1,40 @@
+/* Phones: a row of tickets to swipe, running to the edges of the screen. */
 .list {
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(286px, 84%);
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  scrollbar-width: none;
+}
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.skeleton {
+  min-height: 180px;
   border-radius: var(--radius);
   clip-path: var(--cut-shape);
 }
 
-.skeleton {
-  min-height: 190px;
-  border-radius: var(--radius);
-  clip-path: var(--cut-shape);
+/* Wider screens fit all three at once. */
+@media (min-width: 768px) {
+  .list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
 }
