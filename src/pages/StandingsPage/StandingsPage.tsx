@@ -10,6 +10,7 @@ import {
 } from '@/features/standings/components/StandingsModeSwitch/StandingsModeSwitch';
 import { SimulationView } from '@/features/standings/components/SimulationView/SimulationView';
 import { StandingsTable } from '@/features/standings/components/StandingsTable/StandingsTable';
+import { TiebreakNote } from '@/features/standings/components/TiebreakNote/TiebreakNote';
 import type { ScoreInputs } from '@/features/standings/simulation';
 import { getStandingsSummary } from '@/features/standings/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -38,7 +39,8 @@ export function StandingsPage() {
       <StandingsModeSwitch mode={mode} onChange={setMode} />
       {mode === 'real' ? (
         <>
-          <StandingsTable rows={data} />
+          <StandingsTable rows={data} highlightOurs={false} />
+          <TiebreakNote />
           <StandingsImageActions rows={data} />
         </>
       ) : (

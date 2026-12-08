@@ -7,9 +7,11 @@ interface StandingsTableProps {
   rows: StandingRow[];
   /** Simulation only: how each team moved against the real table (by team id). */
   changes?: Map<number, RowChange>;
+  /** Fill the club's own row with the accent color. */
+  highlightOurs?: boolean;
 }
 
-export function StandingsTable({ rows, changes }: StandingsTableProps) {
+export function StandingsTable({ rows, changes, highlightOurs = true }: StandingsTableProps) {
   return (
     <div className={styles.card}>
       <table className={styles.table}>
@@ -31,7 +33,12 @@ export function StandingsTable({ rows, changes }: StandingsTableProps) {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <StandingsRow key={row.team.id} row={row} change={changes?.get(row.team.id)} />
+            <StandingsRow
+              key={row.team.id}
+              row={row}
+              change={changes?.get(row.team.id)}
+              highlightOurs={highlightOurs}
+            />
           ))}
         </tbody>
       </table>

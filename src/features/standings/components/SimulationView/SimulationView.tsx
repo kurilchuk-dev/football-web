@@ -4,6 +4,7 @@ import { useResults, useUpcoming } from '@/features/matches/api';
 import { ourSummary, simulate, type ScoreInputs } from '../../simulation';
 import { SimulationMatches } from '../SimulationMatches/SimulationMatches';
 import { StandingsTable } from '../StandingsTable/StandingsTable';
+import { TiebreakNote } from '../TiebreakNote/TiebreakNote';
 import styles from './SimulationView.module.css';
 
 interface SimulationViewProps {
@@ -50,7 +51,8 @@ export function SimulationView({ realRows, inputs, onInputsChange }: SimulationV
         </p>
       )}
 
-      <StandingsTable rows={simulation.rows} changes={simulation.changes} />
+      <StandingsTable rows={simulation.rows} changes={simulation.changes} highlightOurs={false} />
+      <TiebreakNote />
 
       <SimulationMatches
         matches={upcoming.data}
