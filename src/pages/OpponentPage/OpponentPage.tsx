@@ -66,11 +66,11 @@ export function OpponentPage() {
   const upcoming = useUpcoming();
   const row = standings.data?.find((item) => item.team.id === id);
 
-  if (standings.isError || results.isError || upcoming.isError) {
-    return <Message>Не вдалося завантажити команду.</Message>;
-  }
   if (row && results.data && upcoming.data) {
     return <Details row={row} results={results.data} upcoming={upcoming.data} />;
+  }
+  if (standings.isError || results.isError || upcoming.isError) {
+    return <Message>Не вдалося завантажити команду.</Message>;
   }
   if (standings.isPending || results.isPending || upcoming.isPending || standings.isFetching) {
     return <Message>Завантаження...</Message>;

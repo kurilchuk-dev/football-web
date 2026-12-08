@@ -78,6 +78,12 @@ function assets(source) {
   return { styles: [...styles], scripts: [...scripts] };
 }
 
+/** Used by the home page only, so the other pages do not preload it. */
+const homeFonts = Object.values(manifest)
+  .map((chunk) => chunk.file)
+  .filter((file) => file.includes('sofia-sans') && file.endsWith('.woff2'))
+  .map((file) => `/${file}`);
+
 const fileOf = (path) => (path === '/' ? 'dist/index.html' : `dist${path}.html`);
 
 const pages = server.sitePages(data, siteUrl);
@@ -89,6 +95,7 @@ for (const page of pages) {
     body,
     state,
     ...assets(page.source),
+    fonts: page.path === '/' ? homeFonts : [],
   });
   const file = fileOf(page.path);
   await mkdir(dirname(file), { recursive: true });

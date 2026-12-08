@@ -19,7 +19,7 @@ import { teamPath } from '@/seo/slug';
 
 export function StandingsPage() {
   usePageMeta(STATIC_META.standings);
-  const { data, isLoading, isError } = useStandings();
+  const { data, isLoading } = useStandings();
   // The mode and the typed scores live here, so they survive switching back and forth.
   const [mode, setMode] = useState<StandingsMode>('real');
   const [inputs, setInputs] = useState<ScoreInputs>({});
@@ -31,7 +31,7 @@ export function StandingsPage() {
     </>
   );
   if (isLoading) return message('Завантаження...');
-  if (isError || !data) return message('Не вдалося завантажити таблицю.');
+  if (!data) return message('Не вдалося завантажити таблицю.');
 
   return (
     <>

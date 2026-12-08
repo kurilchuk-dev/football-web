@@ -18,6 +18,8 @@ export interface PageParts {
   /** Stylesheets and scripts of the page's own code, as addresses from the site root. */
   styles?: string[];
   scripts?: string[];
+  /** Fonts that only this page needs early, as addresses from the site root. */
+  fonts?: string[];
 }
 
 function replaceOnce(html: string, pattern: RegExp, value: string): string {
@@ -26,7 +28,7 @@ function replaceOnce(html: string, pattern: RegExp, value: string): string {
 }
 
 export function buildPage(template: string, parts: PageParts): string {
-  const { meta, siteUrl, body, state, styles = [], scripts = [] } = parts;
+  const { meta, siteUrl, body, state, styles = [], scripts = [], fonts = [] } = parts;
   const title = escapeText(meta.title);
   const description = escapeText(meta.description);
   const url = escapeText(canonicalUrl(siteUrl, meta.path));
@@ -53,6 +55,9 @@ export function buildPage(template: string, parts: PageParts): string {
     `<meta property="og:url" content="${url}" />`,
     ...(meta.jsonLd ?? []).map(
       (item) => `<script type="application/ld+json" data-page-ld="">${scriptJson(item)}</script>`,
+    ),
+    ...fonts.map(
+      (href) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${href}">`,
     ),
     ...styles.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`),
     ...scripts.map((href) => `<link rel="modulepreload" crossorigin href="${href}">`),
