@@ -30,7 +30,7 @@ export function SimulationView({ realRows, inputs, onInputsChange }: SimulationV
     [realRows, results.data, upcoming.data, inputs],
   );
 
-  if (upcoming.isError || results.isError) {
+  if ((upcoming.isError && !upcoming.data) || (results.isError && !results.data)) {
     return <p>Не вдалося завантажити матчі для симуляції.</p>;
   }
   if (!simulation || !upcoming.data) return <p>Завантаження матчів…</p>;

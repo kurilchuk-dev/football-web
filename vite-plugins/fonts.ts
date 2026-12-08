@@ -11,7 +11,8 @@ export function fontPreloadTags(files: string[]): string {
 /**
  * Starts downloading the fonts together with the script instead of after the first render
  * (the browser only learns which font files it needs once the page already uses them).
- * Lists every .woff2 that ended up in the build, i.e. the Latin and Cyrillic subsets.
+ * Lists the .woff2 files of the build (Latin and Cyrillic subsets), except the condensed font:
+ * only the home page uses it, so scripts/prerender.mjs adds its preload to that page alone.
  */
 export function preloadFonts(): Plugin {
   return {
@@ -20,7 +21,9 @@ export function preloadFonts(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
-        const files = Object.keys(ctx.bundle ?? {}).filter((file) => file.endsWith('.woff2'));
+        const files = Object.keys(ctx.bundle ?? {}).filter(
+          (file) => file.endsWith('.woff2') && !file.includes('sofia-sans'),
+        );
         return files.length ? insertAfterCharset(html, fontPreloadTags(files)) : html;
       },
     },

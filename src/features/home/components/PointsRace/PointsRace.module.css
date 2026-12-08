@@ -63,6 +63,8 @@
 }
 
 .list {
+  /* The sliding rows are measured from here, also while an ancestor is transformed. */
+  position: relative;
   display: grid;
   gap: 8px;
   margin: 0;

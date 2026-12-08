@@ -7,13 +7,13 @@ import { ResultTicket } from './ResultTicket';
 
 /** Our last three played matches. */
 export function RecentResults() {
-  const { data, isPending, isError } = useResults();
+  const { data, isPending } = useResults();
 
   return (
     <Section title="Останні матчі" to="/matches" linkLabel="Усі матчі">
       {isPending ? (
         <Skeleton className={styles.skeleton} />
-      ) : isError ? (
+      ) : !data ? (
         <SectionNote>Не вдалося завантажити результати.</SectionNote>
       ) : (
         <ResultsList matches={getRecentResults(data)} />
