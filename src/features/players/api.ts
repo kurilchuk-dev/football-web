@@ -23,7 +23,8 @@ export function useOurSquad() {
     team: team.data,
     players: players.data ?? [],
     isPending: team.isPending || players.isPending,
-    isError: team.isError || players.isError,
+    // A failed refresh keeps the data already shown.
+    isError: (team.isError && !team.data) || (players.isError && !players.data),
     /** Teams loaded, but none is marked as ours. */
     noTeam: team.isSuccess && team.data === undefined,
   };

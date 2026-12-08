@@ -16,13 +16,13 @@ const METRICS: Record<RaceMetric, { tab: string; title: [string, string]; unit: 
 
 /** The first eight teams as bars, by points (the table order) or by goals scored. */
 export function PointsRace() {
-  const { data, isPending, isError } = useStandings();
+  const { data, isPending } = useStandings();
 
   return (
     <Section title="Турнірна таблиця">
       {isPending ? (
         <Skeleton className={styles.skeleton} />
-      ) : isError ? (
+      ) : !data ? (
         <SectionNote>Не вдалося завантажити таблицю.</SectionNote>
       ) : data.length === 0 ? (
         <SectionNote>Таблиця поки порожня</SectionNote>
@@ -37,7 +37,7 @@ function Race({ standings }: { standings: StandingRow[] }) {
   const [metric, setMetric] = useState<RaceMetric>('points');
   const rows = getRaceRows(standings, metric);
   const max = Math.max(1, ...rows.map((row) => row[metric]));
-  const listRef = useSlidingRows(metric);
+  const { listRef, rememberPlaces } = useSlidingRows(metric);
   const { title, unit } = METRICS[metric];
 
   return (
@@ -53,7 +53,10 @@ function Race({ standings }: { standings: StandingRow[] }) {
               type="button"
               className={styles.tab}
               aria-pressed={metric === key}
-              onClick={() => setMetric(key)}
+              onClick={() => {
+                rememberPlaces();
+                setMetric(key);
+              }}
             >
               {METRICS[key].tab}
             </button>
@@ -89,23 +92,30 @@ function Race({ standings }: { standings: StandingRow[] }) {
   );
 }
 
-/** Rows slide from their old places to the new ones when the order changes. */
+/**
+ * Rows slide from their old places to the new ones when the order is switched. Call
+ * `rememberPlaces` right before switching: the layout or the data may have changed since the last
+ * time, so the old places are measured at that moment.
+ */
 function useSlidingRows(order: string) {
   const listRef = useRef<HTMLOListElement>(null);
-  const places = useRef(new Map<string, { x: number; y: number }>());
+  const places = useRef(new Map<string, Place>());
+
+  const rememberPlaces = () => {
+    places.current = new Map(
+      getRows(listRef.current).map((row) => [row.dataset.team as string, getPlace(row)]),
+    );
+  };
 
   useLayoutEffect(() => {
     const previous = places.current;
-    const next = new Map<string, { x: number; y: number }>();
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (still || previous.size === 0) return;
 
-    for (const row of listRef.current?.querySelectorAll<HTMLElement>('[data-team]') ?? []) {
-      const id = row.dataset.team as string;
-      const place = { x: row.offsetLeft, y: row.offsetTop };
-      next.set(id, place);
-      if (still || previous.size === 0 || !row.animate) continue;
-
-      const old = previous.get(id);
+    for (const row of getRows(listRef.current)) {
+      if (!row.animate) continue;
+      const place = getPlace(row);
+      const old = previous.get(row.dataset.team as string);
       row.animate(
         old
           ? [{ transform: `translate(${old.x - place.x}px, ${old.y - place.y}px)` }, {}]
@@ -113,8 +123,15 @@ function useSlidingRows(order: string) {
         { duration: 500, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
       );
     }
-    places.current = next;
   }, [order]);
 
-  return listRef;
+  return { listRef, rememberPlaces };
 }
+
+type Place = { x: number; y: number };
+
+const getRows = (list: HTMLElement | null) => [
+  ...(list?.querySelectorAll<HTMLElement>('[data-team]') ?? []),
+];
+
+const getPlace = (row: HTMLElement): Place => ({ x: row.offsetLeft, y: row.offsetTop });

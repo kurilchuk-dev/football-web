@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { StandingRow } from '@/api/types';
 import { upcomingQuery } from '@/features/matches/queries';
 import { standingsQuery } from '@/features/standings/api';
@@ -26,6 +26,7 @@ function renderRace() {
       </MemoryRouter>
     </QueryClientProvider>,
   );
+  return client;
 }
 
 const teams = () =>
@@ -48,6 +49,48 @@ describe('PointsRace', () => {
 
     expect(screen.getByRole('button', { name: 'Голи' })).toHaveAttribute('aria-pressed', 'true');
     expect(teams().slice(0, 2)).toEqual(['Team 10', 'Team 1']);
+    expect(teams()).toHaveLength(8);
+  });
+
+  it('slides the rows from where they are now, not from where they were before', () => {
+    // Every row is 50px below the previous one; `shift` stands for a later change of the layout.
+    let shift = 0;
+    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return shift + 50 * [...(this.parentElement?.children ?? [])].indexOf(this);
+    });
+    const animate = vi.fn();
+    HTMLElement.prototype.animate = animate;
+    renderRace();
+
+    shift = 300;
+    fireEvent.click(screen.getByRole('button', { name: 'Голи' }));
+
+    // Team 1 moved from the first place to the second.
+    const first = animate.mock.contexts.findIndex(
+      (row) => (row as HTMLElement).dataset.team === '1',
+    );
+    expect(animate.mock.calls[first][0][0]).toEqual({ transform: 'translate(0px, -50px)' });
+
+    vi.restoreAllMocks();
+    delete (HTMLElement.prototype as Partial<HTMLElement>).animate;
+  });
+
+  it('keeps the table on screen when a later refresh fails', async () => {
+    const client = renderRace();
+    await act(() =>
+      client
+        .fetchQuery({
+          queryKey: standingsQuery().queryKey,
+          queryFn: () => Promise.reject(new Error('offline')),
+          staleTime: 0,
+          retry: false,
+        })
+        .catch(() => {}),
+    );
+
+    expect(client.getQueryState(standingsQuery().queryKey)?.status).toBe('error');
     expect(teams()).toHaveLength(8);
   });
 });

@@ -21,10 +21,10 @@ function Side({ team }: { team: Team }) {
 
 /** Hero card: who we play next, when, and a live countdown. */
 export function NextMatchCard() {
-  const { data, isPending, isError } = useUpcoming();
+  const { data, isPending } = useUpcoming();
 
   if (isPending) return <Skeleton className={styles.skeleton} />;
-  if (isError) {
+  if (!data) {
     return (
       <div className={styles.card}>
         <p className={styles.message}>Не вдалося завантажити найближчий матч.</p>
