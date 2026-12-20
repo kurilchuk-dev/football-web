@@ -10,6 +10,7 @@ describe('getPollRows', () => {
   it('sorts by votes, then by name, and counts percents', () => {
     const rows = getPollRows(teams, {
       total: 4,
+      my_vote: null,
       results: [
         { team: 1, votes: 1 },
         { team: 3, votes: 3 },
@@ -20,7 +21,7 @@ describe('getPollRows', () => {
   });
 
   it('has no percents before the first vote', () => {
-    const rows = getPollRows(teams, { total: 0, results: [] });
+    const rows = getPollRows(teams, { total: 0, results: [], my_vote: null });
     expect(rows.map((row) => row.percent)).toEqual([0, 0, 0]);
     expect(rows.map((row) => row.team.name)).toEqual(['Альфа', 'Бета', 'Гамма']);
   });
