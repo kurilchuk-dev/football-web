@@ -1,0 +1,272 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  clip-path: var(--cut-shape);
+}
+
+.skeleton {
+  min-height: 420px;
+  border-radius: var(--radius);
+  clip-path: var(--cut-shape);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 18px 12px 20px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-size: clamp(30px, 9.4vw, 38px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.total {
+  flex: none;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notice,
+.error {
+  margin: 0 20px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.notice {
+  color: var(--muted);
+}
+.error {
+  color: var(--danger, #e5484d);
+}
+
+/* Voting: a grid of crests to pick from. */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 18px 8px 20px;
+  border: 0;
+}
+
+.legend {
+  padding: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.choice:hover {
+  border-color: var(--accent);
+}
+.choice:has(.radio:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.choice:has(.radio:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The native radio stays for keyboards and screen readers; the whole tile is the control. */
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choiceName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px 0;
+}
+
+.submit {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.list + .link {
+  margin: 0 20px 12px;
+}
+
+.fine {
+  margin: 4px 20px 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Results: the same bars as the points race. */
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 18px 16px 20px;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 50px;
+}
+
+/* Many crests are dark, so they sit on a white circle. */
+.crest {
+  --logo-size: 26px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.team {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.track {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.bar {
+  display: block;
+  min-width: 8px;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--accent) 55%, var(--text) 10%);
+  transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.mine .bar {
+  background: var(--accent);
+}
+
+.value {
+  flex: none;
+  min-width: 52px;
+  font-family: var(--font-condensed);
+  font-size: 28px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.value small {
+  font-size: 16px;
+}
+
+@media (min-width: 900px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .choice,
+  .submit {
+    transition: none;
+  }
+}

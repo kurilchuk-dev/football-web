@@ -1,5 +1,6 @@
 import text from '@/components/PageText/PageText.module.css';
 import { Reveal } from '@/components/Reveal/Reveal';
+import { FanPoll } from '@/features/home/components/FanPoll/FanPoll';
 import { NextMatchCard } from '@/features/home/components/NextMatchCard/NextMatchCard';
 import { PointsRace } from '@/features/home/components/PointsRace/PointsRace';
 import { RecentResults } from '@/features/home/components/RecentResults/RecentResults';
@@ -22,6 +23,7 @@ export function HomePage() {
 
       <RecentResults />
       <PointsRace />
+      <FanPoll />
     </div>
   );
 }
