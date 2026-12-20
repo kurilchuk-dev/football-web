@@ -4,8 +4,15 @@ import { Skeleton } from '@/components/Skeleton/Skeleton';
 import { TeamLogo } from '@/components/TeamLogo/TeamLogo';
 import { useTeams } from '@/features/teams/api';
 import { useIsClient } from '@/seo/useIsClient';
-import { usePoll, useVote, VoteError, type PollResults } from '@/features/poll/api';
-import { getSavedChoice, saveChoice } from '@/features/poll/storage';
+import {
+  useCancelVote,
+  useMyVote,
+  usePoll,
+  useVote,
+  VoteError,
+  type PollResults,
+} from '@/features/poll/api';
+import { getSavedChoice, rememberChoice } from '@/features/poll/storage';
 import { getPollRows, votesLabel } from '@/features/poll/utils';
 import { Section, SectionNote } from '../Section/Section';
 import styles from './FanPoll.module.css';
@@ -44,11 +51,16 @@ function errorText(error: unknown): string {
 }
 
 function Card({ teams, results }: { teams: Team[]; results: PollResults }) {
-  const [choice, setChoice] = useState(getSavedChoice);
+  const me = useMyVote(getSavedChoice(), rememberChoice);
+  const choice = me.team;
   const [selected, setSelected] = useState<number | null>(null);
   const [peek, setPeek] = useState(false);
-  const [repeat, setRepeat] = useState(false);
+  const [crowded, setCrowded] = useState(false);
   const vote = useVote();
+  const cancel = useCancelVote();
+
+  // Someone who has voted must not see the form for a moment while the server is asked.
+  if (me.loading && choice === null) return <Skeleton className={styles.skeleton} />;
 
   const showResults = choice !== null || peek;
   const rows = getPollRows(teams, results);
@@ -57,16 +69,22 @@ function Card({ teams, results }: { teams: Team[]; results: PollResults }) {
   function submit() {
     if (selected === null) return;
     vote.mutate(selected, {
-      onSuccess: ({ alreadyVoted }) => {
-        // On a repeat the server does not say which team was chosen before, so keep the picked one
-        // only for a real vote and show the numbers either way.
-        if (!alreadyVoted) {
-          saveChoice(selected);
-          setChoice(selected);
-        } else {
-          setRepeat(true);
-          setPeek(true);
-        }
+      onSuccess: ({ results: fresh }) => {
+        me.set(fresh.my_vote);
+        // No vote of this person, but the server refused: too many votes from this network.
+        setCrowded(fresh.my_vote === null);
+        if (fresh.my_vote === null) setPeek(true);
+      },
+    });
+  }
+
+  function takeBack() {
+    cancel.mutate(undefined, {
+      onSuccess: () => {
+        me.set(null);
+        setSelected(null);
+        setPeek(false);
+        setCrowded(false);
       },
     });
   }
@@ -82,9 +100,9 @@ function Card({ teams, results }: { teams: Team[]; results: PollResults }) {
 
       {showResults ? (
         <>
-          {repeat && (
+          {crowded && (
             <p className={styles.notice} role="status">
-              З цього пристрою вже голосували, тож другий голос не зараховано.
+              З вашої мережі вже проголосувало забагато людей, тож голос не зараховано.
             </p>
           )}
           <ol className={styles.list}>
@@ -112,7 +130,21 @@ function Card({ teams, results }: { teams: Team[]; results: PollResults }) {
               </li>
             ))}
           </ol>
-          {choice === null && (
+          {cancel.isError && (
+            <p className={styles.error} role="alert">
+              Не вдалося скасувати голос. Спробуйте ще раз.
+            </p>
+          )}
+          {choice !== null ? (
+            <button
+              type="button"
+              className={styles.link}
+              onClick={takeBack}
+              disabled={cancel.isPending}
+            >
+              {cancel.isPending ? 'Скасовуємо…' : 'Скасувати голос'}
+            </button>
+          ) : (
             <button type="button" className={styles.link} onClick={() => setPeek(false)}>
               ← Проголосувати
             </button>
@@ -160,7 +192,7 @@ function Card({ teams, results }: { teams: Team[]; results: PollResults }) {
               Показати результати
             </button>
           </div>
-          <p className={styles.fine}>Один голос на людину. Голос не можна змінити.</p>
+          <p className={styles.fine}>Один голос на людину. Його можна скасувати й обрати знову.</p>
         </form>
       )}
     </div>
