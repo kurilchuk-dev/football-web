@@ -17,3 +17,17 @@ export function saveChoice(teamId: number): void {
     // Blocked storage: the server still refuses a second vote.
   }
 }
+
+export function clearChoice(): void {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // Blocked storage: nothing was saved.
+  }
+}
+
+/** Keeps the browser's copy of the choice in step with what the server says. */
+export function rememberChoice(teamId: number | null): void {
+  if (teamId === null) clearChoice();
+  else saveChoice(teamId);
+}

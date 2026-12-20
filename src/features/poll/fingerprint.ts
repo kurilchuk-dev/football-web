@@ -8,7 +8,8 @@ async function sha256Hex(text: string): Promise<string> {
  * A hash of a few properties of this browser and device. It helps the server to notice the same
  * person coming back in a private window, where the saved id is gone. It cannot tell people apart
  * (two identical phones give the same value), so the server only trusts it together with the
- * network address. Empty when "Do Not Track" is on or the browser has no crypto.subtle.
+ * network address. The screen size and the pixel ratio are left out on purpose: they change with
+ * the page zoom or another monitor, and the same person would look like a new one. Empty when "Do Not Track" is on or the browser has no crypto.subtle.
  */
 export async function getFingerprint(): Promise<string> {
   if (navigator.doNotTrack === '1' || typeof crypto?.subtle?.digest !== 'function') return '';
@@ -19,10 +20,6 @@ export async function getFingerprint(): Promise<string> {
       navigator.platform,
       navigator.hardwareConcurrency,
       navigator.maxTouchPoints,
-      screen.width,
-      screen.height,
-      screen.colorDepth,
-      window.devicePixelRatio,
       Intl.DateTimeFormat().resolvedOptions().timeZone,
     ];
     return await sha256Hex(parts.join('|'));
